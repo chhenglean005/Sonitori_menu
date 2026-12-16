@@ -67,7 +67,7 @@ The repository root contains a `render.yaml` Blueprint for a Render web service 
 
 1. Push the repository to GitHub and create a new **Blueprint** in Render connected to that repository.
 2. When prompted, provide `MONGODB_URI` with your production MongoDB Atlas connection string, plus `INITIAL_ADMIN_EMAIL` and a unique `INITIAL_ADMIN_PASSWORD` of at least 12 characters.
-3. Review the service environment values. The Blueprint uses `https://coffee-menu-api.onrender.com/api` for the frontend API URL and `https://coffee-menu-frontend.onrender.com` for the backend CORS origin. If Render assigns different service URLs, update `VITE_API_URL` on the static site and `FRONTEND_ORIGIN` on the API to match the actual URLs exactly, then redeploy both services.
+3. Review the service environment values. The Blueprint sets `VITE_API_URL` to `https://sonitori-menu-api-xf1z.onrender.com/api` and allows only `https://sonitori-menu-xf1z.onrender.com` as the frontend origin. If Render assigns different service URLs, update `VITE_API_URL` on the static site and `FRONTEND_ORIGIN` on the API to match the actual frontend URL exactly, then redeploy both services.
 4. Wait for the API health check at `https://<your-api-host>/api/health` to pass, then load the frontend and test staff sign-in.
 5. After the first administrator has been created, remove `INITIAL_ADMIN_PASSWORD` from the API environment.
 
