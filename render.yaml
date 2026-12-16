@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: coffee-menu-api
+    name: sonitori-menu-api
     runtime: node
     plan: free
     rootDir: Backend
@@ -19,18 +19,18 @@ services:
       - key: MONGODB_URI
         sync: false
       - key: FRONTEND_ORIGIN
-        value: https://coffee-menu-frontend.onrender.com
+        value: https://sonitori-menu.onrender.com
       - key: INITIAL_ADMIN_EMAIL
         sync: false
       - key: INITIAL_ADMIN_PASSWORD
         sync: false
 
   - type: web
-    name: coffee-menu-frontend
+    name: sonitori-menu
     runtime: static
     rootDir: Frontend
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
     envVars:
       - key: VITE_API_URL
-        value: https://coffee-menu-api.onrender.com/api
+        value: https://sonitori-menu-api.onrender.com/api
