@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: sonitori-menu-api
+    name: sonitori-menu-api-xf1z
     runtime: node
     plan: free
     rootDir: Backend
@@ -19,18 +19,18 @@ services:
       - key: MONGODB_URI
         sync: false
       - key: FRONTEND_ORIGIN
-        value: https://sonitori-menu.onrender.com
+        value: https://sonitori-menu-xf1z.onrender.com
       - key: INITIAL_ADMIN_EMAIL
         sync: false
       - key: INITIAL_ADMIN_PASSWORD
         sync: false
 
   - type: web
-    name: sonitori-menu
+    name: sonitori-menu-xf1z
     runtime: static
     rootDir: Frontend
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
     envVars:
       - key: VITE_API_URL
-        value: https://sonitori-menu-api.onrender.com/api
+        value: https://sonitori-menu-api-xf1z.onrender.com
